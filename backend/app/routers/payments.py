@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from ..database import get_db
 from ..models import User, Payment, WebhookEvent
-from ..security import get_bool_setting, get_float_setting, get_int_setting, get_setting, resolve_plus_plan
+from ..security import get_bool_setting, get_float_setting, get_int_setting, get_setting, resolve_plus_plan, get_plus_plans
 from ..realtime import hub
 from .profiles import get_current_user
 
