@@ -193,12 +193,21 @@ export function AdminPage({ token, onNotify }: AdminPageProps) {
       free_daily_swipe_limit: Number(settings.free_daily_swipe_limit),
       plus_price_ghs: Number(settings.plus_price_ghs),
       plus_duration_days: Number(settings.plus_duration_days),
+      plus_price_3m: Number(settings.plus_price_3m || 60),
+      plus_price_12m: Number(settings.plus_price_12m || 200),
+      plus_discount_enabled: settings.plus_discount_enabled,
+      plus_discount_percent: Number(settings.plus_discount_percent || 0),
+      free_daily_super_likes: Number(settings.free_daily_super_likes || 3),
+      plus_daily_super_likes: Number(settings.plus_daily_super_likes || 10),
       umat_only: settings.umat_only,
       allowed_domains: settings.allowed_domains,
       signups_enabled: settings.signups_enabled,
       maintenance_mode: settings.maintenance_mode,
       announcement_banner: settings.announcement_banner,
       whatsapp_link: settings.whatsapp_link || '',
+      photo_required_for_signup: settings.photo_required_for_signup,
+      ai_image_moderation_enabled: settings.ai_image_moderation_enabled,
+      ai_admin_enabled: settings.ai_admin_enabled,
     }
     try {
       const r = await fetch('/api/admin/settings', {
@@ -553,6 +562,42 @@ export function AdminPage({ token, onNotify }: AdminPageProps) {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
               <div>
+                <label className="field-label">1 Month Price (GHS)</label>
+                <input
+                  type="number"
+                  step="0.5"
+                  min={1}
+                  className="modern-input"
+                  value={settings.plus_price_ghs || 25}
+                  onChange={e => setSettings({ ...settings, plus_price_ghs: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="field-label">3 Months Price (GHS)</label>
+                <input
+                  type="number"
+                  step="0.5"
+                  min={1}
+                  className="modern-input"
+                  value={settings.plus_price_3m || 60}
+                  onChange={e => setSettings({ ...settings, plus_price_3m: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="field-label">12 Months Price (GHS)</label>
+                <input
+                  type="number"
+                  step="0.5"
+                  min={1}
+                  className="modern-input"
+                  value={settings.plus_price_12m || 200}
+                  onChange={e => setSettings({ ...settings, plus_price_12m: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+              <div>
                 <label className="field-label">Plan Days</label>
                 <input
                   type="number"
@@ -560,6 +605,28 @@ export function AdminPage({ token, onNotify }: AdminPageProps) {
                   className="modern-input"
                   value={settings.plus_duration_days}
                   onChange={e => setSettings({ ...settings, plus_duration_days: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="field-label">Free Daily Super Likes</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={50}
+                  className="modern-input"
+                  value={settings.free_daily_super_likes || 3}
+                  onChange={e => setSettings({ ...settings, free_daily_super_likes: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="field-label">Plus Daily Super Likes</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  className="modern-input"
+                  value={settings.plus_daily_super_likes || 10}
+                  onChange={e => setSettings({ ...settings, plus_daily_super_likes: e.target.value })}
                 />
               </div>
             </div>
